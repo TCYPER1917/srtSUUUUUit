@@ -1,0 +1,32 @@
+[build-system]
+requires = [
+    "setuptools>=68",
+    "wheel",
+    "pybind11>=2.12"
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "srt-suite"
+version = "1.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "PyQt6>=6.6",
+    "requests>=2.31",
+    "deep-translator>=1.11.4",
+    "google-generativeai>=0.8.0",
+    "faster-whisper>=1.0.0",
+    "keyring>=25.0.0",
+]
+
+[project.optional-dependencies]
+offline = ["argostranslate>=0.5"]
+
+[project.scripts]
+srt-suite = "srt_suite.main:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
